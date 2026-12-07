@@ -16,7 +16,7 @@ REF = ROOT / "referencias"
 OUT = ROOT / "public" / "fotos"
 
 PECA = (1080, 1440)  # 3:4
-CAMPANHA_LARGA = (2560, 1150)  # abertura de tela cheia, laterais estendidas
+CAMPANHA_LARGA = (2400, 1350)  # abertura de tela cheia, 16:9
 CAMPANHA_MOBILE = (1200, 1500)  # 4:5
 
 # arquivo, destino, foco vertical (0 = topo, 0.5 = centro, 1 = base)
@@ -54,8 +54,8 @@ MAPA: list[tuple[str, str, float]] = [
     # Braceletes
     ("f7.png", "bracelete-maresia/marfim-1.jpg", 0.50),
     # Campanha
-    ("f13.png", "campanha/abertura.jpg", 0.06),
-    ("f13.png", "campanha/abertura-mobile.jpg", 0.14),
+    ("hero.png", "campanha/abertura.jpg", 0.50),
+    ("hero.png", "campanha/abertura-mobile.jpg", 0.50),
     ("f6.png", "campanha/look-editorial.jpg", 0.40),
 ]
 
@@ -65,14 +65,21 @@ MOBILE = {"campanha/abertura-mobile.jpg"}
 EDITORIAL = {"campanha/look-editorial.jpg"}
 
 
-def recortar(im: Image.Image, alvo: tuple[int, int], foco: float) -> Image.Image:
-    """Recorta no formato pedido respeitando o ponto de interesse vertical."""
+# onde fica o assunto na horizontal (0 = esquerda, 1 = direita)
+FOCO_X: dict[str, float] = {"campanha/abertura-mobile.jpg": 0.80}
+
+
+def recortar(
+    im: Image.Image, alvo: tuple[int, int], foco: float, foco_x: float = 0.5
+) -> Image.Image:
+    """Recorta no formato pedido respeitando o ponto de interesse."""
     lw, lh = alvo
     razao = lw / lh
     w, h = im.size
     if w / h > razao:  # sobra largura
         nova_w = int(round(h * razao))
-        x = (w - nova_w) // 2
+        x = int(round((w - nova_w) * foco_x))
+        x = max(0, min(w - nova_w, x))
         caixa = (x, 0, x + nova_w, h)
     else:  # sobra altura
         nova_h = int(round(w / razao))
@@ -82,68 +89,6 @@ def recortar(im: Image.Image, alvo: tuple[int, int], foco: float) -> Image.Image
     return im.crop(caixa).resize(alvo, Image.LANCZOS)
 
 
-
-def alargar(im: Image.Image, alvo: tuple[int, int], margem_topo: float = 0.0) -> Image.Image:
-    """
-    Transforma um retrato numa cena larga sem cortar e sem dar zoom.
-
-    A foto entra inteira, encaixada pela altura, e as laterais que sobram são
-    preenchidas esticando só as faixas de borda (céu, água, mato) com desfoque.
-    A modelo não é distorcida nem ampliada: o que estica é o fundo.
-    """
-    lw, lh = alvo
-    w, h = im.size
-
-    if margem_topo:
-        corte = int(h * margem_topo)
-        im = im.crop((0, corte, w, h))
-        w, h = im.size
-
-    centro_w = max(1, int(round(w * (lh / h))))
-    centro = im.resize((centro_w, lh), Image.LANCZOS)
-    if centro_w >= lw:
-        x = (centro_w - lw) // 2
-        return centro.crop((x, 0, x + lw, lh))
-
-    tela = Image.new("RGB", (lw, lh))
-    esquerda = (lw - centro_w) // 2
-    faixa = max(8, int(centro_w * 0.26))
-
-    for lado in ("esq", "dir"):
-        largura = esquerda if lado == "esq" else lw - esquerda - centro_w
-        if largura <= 0:
-            continue
-        recorte = (
-            centro.crop((0, 0, faixa, lh))
-            if lado == "esq"
-            else centro.crop((centro_w - faixa, 0, centro_w, lh))
-        )
-        # espelha para a emenda não repetir um padrão visível
-        recorte = ImageOps.mirror(recorte).resize((largura, lh), Image.LANCZOS)
-        recorte = recorte.filter(ImageFilter.GaussianBlur(largura * 0.085))
-        tela.paste(recorte, (0 if lado == "esq" else esquerda + centro_w, 0))
-
-    tela.paste(centro, (esquerda, 0))
-
-    # dissolve a emenda: a borda da foto vira o fundo esticado aos poucos
-    costura = max(24, int(centro_w * 0.20))
-    for lado in ("esq", "dir"):
-        x0 = esquerda if lado == "esq" else esquerda + centro_w - costura
-        pedaco = tela.crop((x0, 0, x0 + costura, lh))
-        borrado = pedaco.filter(ImageFilter.GaussianBlur(costura * 0.22))
-        mascara = Image.linear_gradient("L").rotate(-90, expand=True).resize((costura, lh))
-        if lado == "dir":
-            mascara = ImageOps.mirror(mascara)
-        tela.paste(Image.composite(borrado, pedaco, mascara), (x0, 0))
-
-    # vinheta discreta: puxa o olho para o centro e esconde o que foi esticado
-    rampa = Image.new("L", (lw, 1))
-    pixels = rampa.load()
-    for x in range(lw):
-        borda = min(x, lw - 1 - x) / max(1, esquerda or 1)
-        pixels[x, 0] = int(255 * min(1.0, 0.72 + 0.28 * min(1.0, borda)))
-    rampa = rampa.resize((lw, lh))
-    return Image.composite(tela, Image.eval(tela, lambda v: int(v * 0.86)), rampa)
 
 
 def main() -> None:
@@ -158,14 +103,8 @@ def main() -> None:
 
         im = ImageOps.exif_transpose(Image.open(origem)).convert("RGB")
         if destino in LARGA:
-            saida = OUT / destino
-            saida.parent.mkdir(parents=True, exist_ok=True)
-            alargar(im, CAMPANHA_LARGA, margem_topo=foco).save(
-                saida, "JPEG", quality=86, optimize=True, progressive=True
-            )
-            print("ok", destino, CAMPANHA_LARGA, "(alargada)")
-            continue
-        if destino in MOBILE:
+            alvo = CAMPANHA_LARGA
+        elif destino in MOBILE:
             alvo = CAMPANHA_MOBILE
         elif destino in EDITORIAL:
             alvo = (1400, 1750)
@@ -174,8 +113,8 @@ def main() -> None:
 
         saida = OUT / destino
         saida.parent.mkdir(parents=True, exist_ok=True)
-        recortar(im, alvo, foco).save(
-            saida, "JPEG", quality=84, optimize=True, progressive=True
+        recortar(im, alvo, foco, FOCO_X.get(destino, 0.5)).save(
+            saida, "JPEG", quality=86, optimize=True, progressive=True
         )
         print("ok", destino, alvo)
 

@@ -31,7 +31,7 @@ export function Cabecalho({ sobreFoto = false }: { sobreFoto?: boolean }) {
       {claro && (
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-ink/65 via-ink/26 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink/72 via-ink/32 to-transparent"
         />
       )}
       <div className="relative mx-auto flex h-14 max-w-[1600px] items-center justify-between gap-4 px-4 sm:h-16 sm:px-8">
