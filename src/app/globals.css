@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Identidade enseada.studio
+   Papel quente, tinta quase preta e o azul-maré do logo como acento.
+   ------------------------------------------------------------------ */
+@theme {
+  --color-paper: #f4f1eb;
+  --color-paper-2: #eae5db;
+  --color-paper-3: #ded8cc;
+  --color-ink: #1c1b18;
+  --color-ink-2: #55514a;
+  --color-ink-3: #8a857c;
+  --color-line: #d8d2c6;
+  --color-mare: #3f7190;
+  --color-mare-deep: #2b4f66;
+  --color-alerta: #9a5b46;
+
+  --font-display: var(--fonte-display), Georgia, serif;
+  --font-sans: var(--fonte-ui), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-suave: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Microtexto em caixa alta usado em rótulos e navegação. */
+.rotulo {
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 400;
+  color: var(--color-ink-2);
+}
+
+.marca-tipo {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  letter-spacing: 0.24em;
+  text-transform: lowercase;
+}
+
+.titulo-editorial {
+  font-family: var(--font-display);
+  font-weight: 300;
+  line-height: 0.96;
+  letter-spacing: -0.015em;
+}
+
+/* Foco visível e discreto, no azul da marca. */
+:where(a, button, [role="radio"], input, select, summary):focus-visible {
+  outline: 2px solid var(--color-mare);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Marcador de conteúdo provisório. */
+.provisorio::after {
+  content: "°";
+  color: var(--color-mare);
+  margin-left: 0.15em;
+  font-weight: 500;
+}
+
+/* Barra de rolagem discreta nos painéis. */
+.rolagem-fina {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-paper-3) transparent;
+}
+
+@keyframes entrar-direita {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes entrar-baixo {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes surgir {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Entra de baixo no celular, da direita no desktop. */
+.painel-conteudo {
+  animation: entrar-baixo 0.38s var(--ease-suave);
+}
+@media (min-width: 640px) {
+  .painel-conteudo {
+    animation: entrar-direita 0.42s var(--ease-suave);
+  }
+}
+.veu {
+  animation: surgir 0.3s var(--ease-suave);
+}
+
+/* ------------------------------------------------------------------
+   Superfícies do navegador: seleção, cursor e barra de rolagem também
+   pertencem à marca.
+   ------------------------------------------------------------------ */
+::selection {
+  background: color-mix(in oklab, var(--color-mare) 24%, transparent);
+  color: var(--color-ink);
+}
+
+body {
+  caret-color: var(--color-mare);
+}
+
+/* Sobre a foto, o cabeçalho ganha uma sombra mínima: legível em céu claro. */
+.sobre-foto {
+  text-shadow:
+    0 1px 3px rgba(20, 19, 17, 0.75),
+    0 2px 18px rgba(20, 19, 17, 0.55);
+}
+
+/* ------------------------------------------------------------------
+   Abertura: um gesto de entrada só, e profundidade discreta na rolagem.
+   O estado final é o padrão — sem animação, a abertura já está montada.
+   ------------------------------------------------------------------ */
+@keyframes revelar {
+  from {
+    clip-path: inset(0 0 14% 0);
+    transform: scale(1.06);
+  }
+}
+@keyframes assentar {
+  from {
+    transform: translateY(18px);
+    opacity: 0.001;
+  }
+}
+
+.quadro img {
+  animation: revelar 1.25s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.entrada-texto {
+  animation: assentar 0.85s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.entrada-texto:nth-of-type(2) {
+  animation-delay: 0.08s;
+}
+
+/* A foto anda menos que a página: o quadro ganha profundidade sem mover texto. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 640px) {
+    @keyframes subir-devagar {
+      to {
+        transform: translateY(-7%) scale(1.07);
+      }
+    }
+    .quadro img {
+      transform: scale(1.07);
+      animation:
+        revelar 1.25s cubic-bezier(0.16, 1, 0.3, 1) backwards,
+        subir-devagar linear both;
+      animation-timeline: auto, scroll();
+      animation-range: normal, 0 100svh;
+    }
+  }
+}
