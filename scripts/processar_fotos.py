@@ -32,19 +32,20 @@ MAPA: list[tuple[str, str, float]] = [
     # Macacão Ilha
     ("f9.png", "macacao-ilha/preto-1.jpg", 0.45),
     ("f10.png", "macacao-ilha/preto-2.jpg", 0.45),
-    ("f8.png", "macacao-ilha/azul-mare-1.jpg", 0.40),
-    ("f15.png", "macacao-ilha/vermelho-1.jpg", 0.42),
+    ("f8.png", "macacao-ilha/azul-1.jpg", 0.40),
+    # Conjunto Orla
+    ("f15.png", "conjunto-orla/vermelho-1.jpg", 0.42),
     ("f13.png", "macacao-ilha/areia-1.jpg", 0.40),
     ("f5.png", "macacao-ilha/preto-3.jpg", 0.45),
     # Top Laço
-    ("f17.png", "top-laco/azul-mare-1.jpg", 0.40),
+    ("f17.png", "top-laco/azul-1.jpg", 0.40),
     # Camisa Linho
     ("f6.png", "camisa-linho/areia-1.jpg", 0.38),
     # Blusa Kimono
-    ("f11.png", "blusa-kimono/azul-mare-1.jpg", 0.42),
+    ("f11.png", "blusa-kimono/azul-1.jpg", 0.42),
     ("f12.png", "blusa-kimono/areia-1.jpg", 0.40),
     # Calça Pantalona
-    ("f6.png", "calca-pantalona/marrom-1.jpg", 0.62),
+    ("f6.png", "calca-pantalona/chocolate-1.jpg", 0.62),
     ("f12.png", "calca-pantalona/branco-1.jpg", 0.62),
     ("f11.png", "calca-pantalona/preto-1.jpg", 0.62),
     # Calça Flare

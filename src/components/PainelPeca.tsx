@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { CORES, getModelo, getVariante } from "@/data/catalog";
+import { CORES, fotosDe, getModelo, getVariante, semFotoPropria } from "@/data/catalog";
 import { brl, parcelas } from "@/lib/format";
 import { useLoja } from "@/lib/loja";
 import { Painel, BotaoFechar } from "./Painel";
@@ -44,7 +44,8 @@ export function PainelPeca() {
   if (!peca || !modelo || !cor) return null;
 
   const corNome = CORES[cor].nome;
-  const fotos = (variante ?? modelo.variantes[0]).fotos;
+  const fotos = fotosDe(modelo, cor);
+  const fotoDeOutraCor = semFotoPropria(modelo, cor);
   const parcela = parcelas(modelo.precoCentavos);
   const textoCompartilhar = `${modelo.nome} · ${corNome} — enseada.studio`;
 
@@ -122,6 +123,13 @@ export function PainelPeca() {
           <p className="mt-4 max-w-[52ch] text-sm leading-relaxed text-ink-2">
             <Provisorio ativo={modelo.provisorio}>{modelo.descricao}</Provisorio>
           </p>
+
+          {fotoDeOutraCor && (
+            <p className="mt-3 text-xs text-ink-3">
+              A foto é de outra cor desta mesma peça — a de {corNome.toLowerCase()} ainda
+              está por vir.
+            </p>
+          )}
 
           <div className="mt-7">
             <p className="rotulo mb-2">

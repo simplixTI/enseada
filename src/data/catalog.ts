@@ -13,30 +13,53 @@
  */
 
 export type CorSlug =
+  // cartela da marca
   | "branco"
-  | "cru"
-  | "areia"
-  | "azul-mare"
-  | "preto"
+  | "azul-bebe"
+  | "off"
+  | "orquidea"
   | "vermelho"
+  | "ladrilho"
+  | "verde-cacto"
+  | "azul-indigo"
+  | "azul"
+  | "marinho"
+  | "preto"
+  | "azul-marinho"
+  | "chocolate"
+  // cores lidas das fotos de campanha, a conferir com a cartela
+  | "areia"
   | "oliva"
   | "rosa-sal"
-  | "marrom"
   | "salvia"
   | "jeans"
   | "marfim";
 
-/** Nome e amostra de cada cor da coleção. */
+/**
+ * Nome e amostra de cada cor.
+ *
+ * Os nomes são os da cartela da marca. Os `hex` são aproximações para a
+ * bolinha do seletor — ajuste aqui quando tiver o código exato de cada
+ * tecido, é só este arquivo.
+ */
 export const CORES: Record<CorSlug, { nome: string; hex: string }> = {
-  branco: { nome: "Branco", hex: "#F4F2ED" },
-  cru: { nome: "Cru", hex: "#E6DFD2" },
-  areia: { nome: "Areia", hex: "#D8CBB4" },
-  "azul-mare": { nome: "Azul maré", hex: "#3F6E8E" },
-  preto: { nome: "Preto", hex: "#1E1E1C" },
+  branco: { nome: "Branco", hex: "#F6F4F0" },
+  "azul-bebe": { nome: "Azul bebê", hex: "#AFC6DD" },
+  off: { nome: "Off", hex: "#EDE6D8" },
+  orquidea: { nome: "Orquídea", hex: "#B07CA6" },
   vermelho: { nome: "Vermelho", hex: "#C62127" },
+  ladrilho: { nome: "Ladrilho", hex: "#B56A52" },
+  "verde-cacto": { nome: "Verde cacto", hex: "#6E7F5C" },
+  "azul-indigo": { nome: "Azul índigo", hex: "#35456B" },
+  azul: { nome: "Azul", hex: "#4A7BA7" },
+  marinho: { nome: "Marinho", hex: "#27374B" },
+  preto: { nome: "Preto", hex: "#1E1E1C" },
+  "azul-marinho": { nome: "Azul marinho", hex: "#1F2D43" },
+  chocolate: { nome: "Chocolate", hex: "#4A332A" },
+
+  areia: { nome: "Areia", hex: "#D8CBB4" },
   oliva: { nome: "Oliva", hex: "#7C8366" },
   "rosa-sal": { nome: "Rosa sal", hex: "#C3929A" },
-  marrom: { nome: "Marrom", hex: "#55382C" },
   salvia: { nome: "Sálvia", hex: "#B9C0B3" },
   jeans: { nome: "Jeans claro", hex: "#7C9BC4" },
   marfim: { nome: "Marfim e grafite", hex: "#E8DEC2" },
@@ -46,7 +69,11 @@ export interface Variante {
   cor: CorSlug;
   sku: string;
   estoque: number;
-  /** Fotos desta cor, na ordem da galeria. A primeira é a da vitrine. */
+  /**
+   * Fotos desta cor, na ordem da galeria. A primeira é a da vitrine.
+   * Vazio = a cor existe e vende, mas a foto dela ainda não chegou; a loja
+   * mostra a foto de outra cor e avisa isso no painel.
+   */
   fotos: string[];
 }
 
@@ -104,16 +131,10 @@ export const MODELOS: Modelo[] = [
         ],
       },
       {
-        cor: "vermelho",
-        sku: "ENS-MAC-ILH-VER",
-        estoque: 3,
-        fotos: ["/fotos/macacao-ilha/vermelho-1.jpg"],
-      },
-      {
-        cor: "azul-mare",
+        cor: "azul",
         sku: "ENS-MAC-ILH-AZM",
         estoque: 4,
-        fotos: ["/fotos/macacao-ilha/azul-mare-1.jpg"],
+        fotos: ["/fotos/macacao-ilha/azul-1.jpg"],
       },
       {
         cor: "areia",
@@ -123,6 +144,28 @@ export const MODELOS: Modelo[] = [
       },
     ],
     provisorio: true,
+  },
+  {
+    slug: "conjunto-orla",
+    nome: "Conjunto Orla",
+    categoria: "Conjuntos",
+    precoCentavos: 63000,
+    tamanho: "Tamanho único",
+    tecido: null,
+    composicao: null,
+    caimento: null,
+    descricao:
+      "Conjunto de duas peças: body de decote V drapeado e calça de perna ampla com laço na barra.",
+    medidas: medidas(INTEIRO),
+    variantes: [
+      {
+        cor: "vermelho",
+        sku: "ENS-CON-ORL-VER",
+        estoque: 3,
+        fotos: ["/fotos/conjunto-orla/vermelho-1.jpg"],
+      },
+    ],
+    provisorio: false,
   },
   {
     slug: "vestido-mare",
@@ -200,10 +243,10 @@ export const MODELOS: Modelo[] = [
     medidas: medidas(INFERIOR),
     variantes: [
       {
-        cor: "marrom",
+        cor: "chocolate",
         sku: "ENS-CAL-PAN-MAR",
         estoque: 5,
-        fotos: ["/fotos/calca-pantalona/marrom-1.jpg"],
+        fotos: ["/fotos/calca-pantalona/chocolate-1.jpg"],
       },
       {
         cor: "branco",
@@ -255,10 +298,10 @@ export const MODELOS: Modelo[] = [
     medidas: medidas(SUPERIOR),
     variantes: [
       {
-        cor: "azul-mare",
+        cor: "azul",
         sku: "ENS-BLU-KIM-AZM",
         estoque: 3,
-        fotos: ["/fotos/blusa-kimono/azul-mare-1.jpg"],
+        fotos: ["/fotos/blusa-kimono/azul-1.jpg"],
       },
       {
         cor: "areia",
@@ -283,10 +326,10 @@ export const MODELOS: Modelo[] = [
     medidas: medidas(SUPERIOR),
     variantes: [
       {
-        cor: "azul-mare",
+        cor: "azul",
         sku: "ENS-TOP-LAC-AZM",
         estoque: 4,
-        fotos: ["/fotos/top-laco/azul-mare-1.jpg"],
+        fotos: ["/fotos/top-laco/azul-1.jpg"],
       },
     ],
     provisorio: true,
@@ -372,10 +415,21 @@ export const corPadrao = (modelo: Modelo): CorSlug =>
 export const resolverCor = (modelo: Modelo, cor?: string | null): CorSlug =>
   modelo.variantes.some((v) => v.cor === cor) ? (cor as CorSlug) : corPadrao(modelo);
 
-/** Foto de uma variante pelo índice, com fallback para a primeira. */
+/** Fotos a exibir para uma cor: as dela ou, se ainda não houver, as de outra. */
+export const fotosDe = (modelo: Modelo, cor: CorSlug): string[] => {
+  const propria = getVariante(modelo, cor)?.fotos ?? [];
+  if (propria.length > 0) return propria;
+  return modelo.variantes.find((v) => v.fotos.length > 0)?.fotos ?? [];
+};
+
+/** true quando a foto mostrada é de outra cor. */
+export const semFotoPropria = (modelo: Modelo, cor: CorSlug): boolean =>
+  (getVariante(modelo, cor)?.fotos.length ?? 0) === 0;
+
+/** Foto de uma variante pelo índice, com fallback seguro. */
 export const fotoDe = (modelo: Modelo, cor: CorSlug, indice = 0): string => {
-  const variante = getVariante(modelo, cor) ?? modelo.variantes[0];
-  return variante.fotos[indice] ?? variante.fotos[0];
+  const fotos = fotosDe(modelo, cor);
+  return fotos[indice] ?? fotos[0];
 };
 
 export const porSku = (sku: string) => {
@@ -389,5 +443,5 @@ export const porSku = (sku: string) => {
 /** Peças que aparecem na foto editorial do meio da home. */
 export const LOOK_EDITORIAL: { slug: string; cor: CorSlug }[] = [
   { slug: "camisa-linho", cor: "areia" },
-  { slug: "calca-pantalona", cor: "marrom" },
+  { slug: "calca-pantalona", cor: "chocolate" },
 ];

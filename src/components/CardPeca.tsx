@@ -2,7 +2,15 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { CORES, fotoDe, getVariante, resolverCor, type CorSlug, type Modelo } from "@/data/catalog";
+import {
+  CORES,
+  fotoDe,
+  fotosDe,
+  getVariante,
+  resolverCor,
+  type CorSlug,
+  type Modelo,
+} from "@/data/catalog";
 import { brl } from "@/lib/format";
 import { useLoja } from "@/lib/loja";
 import { SeletorCores } from "./SeletorCores";
@@ -40,9 +48,9 @@ export function CardPeca({ modelo, prioridade = false }: { modelo: Modelo; prior
             className="object-cover transition-transform duration-[900ms] ease-[cubic-bezier(.22,.61,.36,1)] group-hover:scale-[1.03]"
           />
           {/* quando a cor tem segunda foto, ela aparece no hover */}
-          {variante && variante.fotos.length > 1 && (
+          {fotosDe(modelo, cor).length > 1 && (
             <Image
-              src={variante.fotos[1]}
+              src={fotosDe(modelo, cor)[1]}
               alt=""
               aria-hidden
               fill
