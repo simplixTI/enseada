@@ -13,19 +13,32 @@ export function SeletorCores({
   cor,
   aoTrocar,
   tamanho = "sm",
+  maximo,
+  aoVerTodas,
 }: {
   modelo: Modelo;
   cor: CorSlug;
   aoTrocar: (cor: CorSlug) => void;
   tamanho?: "sm" | "md";
+  /** Na vitrine mostramos só algumas amostras; no painel, todas. */
+  maximo?: number;
+  aoVerTodas?: () => void;
 }) {
   const id = useId();
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const dim = tamanho === "sm" ? "h-5 w-5" : "h-7 w-7";
 
+  // a cor escolhida nunca pode ficar de fora do recorte
+  const escolhidaEm = Math.max(0, modelo.variantes.findIndex((v) => v.cor === cor));
+  const visiveis =
+    maximo && modelo.variantes.length > maximo
+      ? modelo.variantes.slice(0, Math.max(maximo, escolhidaEm + 1))
+      : modelo.variantes;
+  const restantes = modelo.variantes.length - visiveis.length;
+
   const navegar = (indice: number, passo: number) => {
-    const destino = (indice + passo + modelo.variantes.length) % modelo.variantes.length;
-    const alvo = modelo.variantes[destino];
+    const destino = (indice + passo + visiveis.length) % visiveis.length;
+    const alvo = visiveis[destino];
     aoTrocar(alvo.cor);
     refs.current[destino]?.focus();
   };
@@ -36,7 +49,7 @@ export function SeletorCores({
       aria-label={`Cor — ${modelo.nome}`}
       className="flex flex-wrap items-center gap-2"
     >
-      {modelo.variantes.map((variante, i) => {
+      {visiveis.map((variante, i) => {
         const info = CORES[variante.cor];
         const esgotada = variante.estoque <= 0;
         const escolhida = variante.cor === cor;
@@ -83,6 +96,17 @@ export function SeletorCores({
           </button>
         );
       })}
+
+      {restantes > 0 && (
+        <button
+          type="button"
+          onClick={aoVerTodas}
+          className="rotulo ml-0.5 text-[0.625rem] text-ink-3 underline-offset-4 transition-colors hover:text-ink hover:underline"
+          aria-label={`Ver as outras ${restantes} cores de ${modelo.nome}`}
+        >
+          +{restantes}
+        </button>
+      )}
     </div>
   );
 }

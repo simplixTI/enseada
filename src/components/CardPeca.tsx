@@ -87,7 +87,13 @@ export function CardPeca({ modelo, prioridade = false }: { modelo: Modelo; prior
           {modelo.tamanho} · {CORES[cor].nome}
         </p>
 
-        <SeletorCores modelo={modelo} cor={cor} aoTrocar={setCor} />
+        <SeletorCores
+          modelo={modelo}
+          cor={cor}
+          aoTrocar={setCor}
+          maximo={5}
+          aoVerTodas={() => abrirPeca(modelo.slug, cor)}
+        />
       </div>
     </article>
   );

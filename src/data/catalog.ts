@@ -25,7 +25,6 @@ export type CorSlug =
   | "azul"
   | "marinho"
   | "preto"
-  | "azul-marinho"
   | "chocolate"
   // cores lidas das fotos de campanha, a conferir com a cartela
   | "areia"
@@ -52,9 +51,8 @@ export const CORES: Record<CorSlug, { nome: string; hex: string }> = {
   "verde-cacto": { nome: "Verde cacto", hex: "#6E7F5C" },
   "azul-indigo": { nome: "Azul índigo", hex: "#35456B" },
   azul: { nome: "Azul", hex: "#4A7BA7" },
-  marinho: { nome: "Marinho", hex: "#27374B" },
+  marinho: { nome: "Marinho", hex: "#243449" },
   preto: { nome: "Preto", hex: "#1E1E1C" },
-  "azul-marinho": { nome: "Azul marinho", hex: "#1F2D43" },
   chocolate: { nome: "Chocolate", hex: "#4A332A" },
 
   areia: { nome: "Areia", hex: "#D8CBB4" },
@@ -157,13 +155,22 @@ export const MODELOS: Modelo[] = [
     descricao:
       "Conjunto de duas peças: body de decote V drapeado e calça de perna ampla com laço na barra.",
     medidas: medidas(INTEIRO),
+    // A cartela inteira sai nesta peça. Só o vermelho tem foto própria;
+    // as outras mostram a foto do vermelho até chegarem as delas.
+    // O estoque abaixo ainda é provisório — ajuste peça a peça.
     variantes: [
-      {
-        cor: "vermelho",
-        sku: "ENS-CON-ORL-VER",
-        estoque: 3,
-        fotos: ["/fotos/conjunto-orla/vermelho-1.jpg"],
-      },
+      { cor: "branco", sku: "ENS-CON-ORL-BRA", estoque: 3, fotos: [] },
+      { cor: "off", sku: "ENS-CON-ORL-OFF", estoque: 3, fotos: [] },
+      { cor: "azul-bebe", sku: "ENS-CON-ORL-AZB", estoque: 3, fotos: [] },
+      { cor: "orquidea", sku: "ENS-CON-ORL-ORQ", estoque: 3, fotos: [] },
+      { cor: "vermelho", sku: "ENS-CON-ORL-VER", estoque: 3, fotos: ["/fotos/conjunto-orla/vermelho-1.jpg"] },
+      { cor: "ladrilho", sku: "ENS-CON-ORL-LAD", estoque: 3, fotos: [] },
+      { cor: "verde-cacto", sku: "ENS-CON-ORL-VCA", estoque: 3, fotos: [] },
+      { cor: "azul", sku: "ENS-CON-ORL-AZU", estoque: 3, fotos: [] },
+      { cor: "azul-indigo", sku: "ENS-CON-ORL-AZI", estoque: 3, fotos: [] },
+      { cor: "marinho", sku: "ENS-CON-ORL-MRN", estoque: 3, fotos: [] },
+      { cor: "chocolate", sku: "ENS-CON-ORL-CHO", estoque: 3, fotos: [] },
+      { cor: "preto", sku: "ENS-CON-ORL-PRE", estoque: 3, fotos: [] },
     ],
     provisorio: false,
   },
