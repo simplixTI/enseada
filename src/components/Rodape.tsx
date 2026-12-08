@@ -1,6 +1,14 @@
 import { MARCA, RODAPE, SOBRE } from "@/data/content";
 import { TextoMarca } from "./Marcador";
 
+/**
+ * Texto institucional.
+ *
+ * A primeira frase é o próprio título: ela já diz o que a marca é, e
+ * repetir um rótulo acima dela só roubaria força. O corpo fica numa medida
+ * de leitura confortável, e as duas frases que a marca destacou ganham
+ * respiro e tamanho em vez de negrito.
+ */
 export function Sobre() {
   return (
     <section
@@ -8,24 +16,52 @@ export function Sobre() {
       className="mx-auto mt-24 max-w-[1600px] px-4 sm:mt-32 sm:px-8"
       aria-label="Sobre a marca"
     >
-      <div className="grid gap-6 border-t border-line pt-12 md:grid-cols-[minmax(0,22ch)_1fr] md:gap-16">
-        <h2 className="titulo-editorial text-[clamp(1.8rem,3.4vw,2.8rem)]">{SOBRE.titulo}</h2>
-        <div className="max-w-[62ch] space-y-4 text-sm leading-relaxed text-ink-2 sm:text-base">
-          {SOBRE.paragrafos.map((p, i) => (
-            <p key={i}>
-              <TextoMarca texto={p} />
+      <div className="border-t border-line pt-14 sm:pt-20">
+        <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-16 lg:gap-24">
+          <h2 className="titulo-editorial max-w-[18ch] text-balance text-[clamp(1.9rem,4vw,3.2rem)]">
+            <TextoMarca texto={SOBRE.abertura} />
+          </h2>
+
+          <div className="max-w-[68ch] text-[0.95rem] leading-[1.75] text-ink-2 sm:text-base">
+            <div className="space-y-5">
+              {SOBRE.paragrafos.map((p, i) => (
+                <p key={i}>
+                  <TextoMarca texto={p} />
+                </p>
+              ))}
+            </div>
+
+            <p className="titulo-editorial my-10 max-w-[22ch] text-[clamp(1.4rem,2.4vw,2rem)] text-ink">
+              <TextoMarca texto={SOBRE.destaque} />
             </p>
-          ))}
-          <p className="pt-2">
-            <a
-              href={MARCA.instagram.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rotulo border-b border-ink pb-0.5 text-ink transition-colors hover:border-mare hover:text-mare"
-            >
-              {MARCA.instagram.handle}
-            </a>
-          </p>
+
+            <div className="space-y-5">
+              {SOBRE.continuacao.map((p, i) => (
+                <p key={i}>
+                  <TextoMarca texto={p} />
+                </p>
+              ))}
+            </div>
+
+            <p className="mt-10 text-ink">
+              {SOBRE.fecho.map((linha, i) => (
+                <span key={i} className="block">
+                  <TextoMarca texto={linha} />
+                </span>
+              ))}
+            </p>
+
+            <p className="mt-10">
+              <a
+                href={MARCA.instagram.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rotulo border-b border-ink pb-0.5 text-ink transition-colors hover:border-mare hover:text-mare"
+              >
+                {MARCA.instagram.handle}
+              </a>
+            </p>
+          </div>
         </div>
       </div>
     </section>

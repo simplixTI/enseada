@@ -41,14 +41,47 @@ export const EDITORIAL = {
   texto: provisorio("As duas peças da foto, para abrir e comprar direto daqui."),
 };
 
+/** Texto institucional, como a marca escreveu. */
 export const SOBRE = {
-  titulo: "Sobre a enseada.studio",
+  abertura: marca(
+    "Algumas marcas nascem de uma tendência. A Enseada nasceu de uma sensação.",
+  ),
   paragrafos: [
-    marca("Inspirada pela costa. Materiais naturais. Formas fluidas. Do mar à cidade."),
-    provisorio(
-      "A história completa da marca, o processo de produção e a origem dos tecidos entram aqui quando a marca enviar o texto.",
+    marca(
+      "Da liberdade dos pés descalços, da pele aquecida pelo sol, da brisa que " +
+        "atravessa os tecidos. Da beleza despretensiosa de quem não precisa de " +
+        "muito para ser inteira.",
+    ),
+    marca("Nascemos na costa, mas não pertencemos apenas a ela."),
+    marca(
+      "Transitamos entre a praia e a cidade, entre o casual e o sofisticado, " +
+        "entre a leveza e a força. Acreditamos em uma elegância que não exige " +
+        "esforço, em uma feminilidade que não pede licença e em uma beleza que " +
+        "não depende de excessos.",
+    ),
+    marca(
+      "Criamos peças para acompanhar a vida, não para ditar como ela deve ser vivida.",
+    ),
+    marca(
+      "Valorizamos os tecidos, as texturas, a liberdade dos movimentos, os " +
+        "detalhes que surpreendem e as formas que respeitam o corpo.",
     ),
   ],
+  destaque: marca(
+    "Não nos interessa vestir mulheres iguais. Interessa-nos vestir mulheres singulares.",
+  ),
+  continuacao: [
+    marca(
+      "Mulheres que compreendem que o clássico não precisa ser previsível, que " +
+        "presença não precisa de excessos e que conforto e sofisticação podem, " +
+        "naturalmente, habitar o mesmo lugar.",
+    ),
+    marca(
+      "Mais do que uma maneira de vestir, a Enseada é uma maneira de sentir, de " +
+        "escolher e de viver.",
+    ),
+  ],
+  fecho: [marca("Com liberdade."), marca("Com personalidade."), marca("Com naturalidade.")],
 };
 
 export interface BlocoRodape {
